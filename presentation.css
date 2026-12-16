@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap');
+
+/* Les couleurs : change-les ici pour tout modifier */
+:root {
+    --indigo: #2e1a5c;
+    --rose: #c2185b;
+    --safran: #ffb400;
+    --turquoise: #0b7a7c;
+    --violet: #6a35c2;
+    --orange: #b85300;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 36px 20px;
+    font-family: 'Nunito', Arial, sans-serif;
+    line-height: 1.7;
+    color: #2a1f3d;
+    background-color: var(--indigo);
+}
+
+/* Bande rayée en haut, façon pagne */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg,
+        var(--rose) 0 14px,
+        var(--safran) 14px 28px,
+        var(--turquoise) 28px 42px);
+}
+
+h1, h2, h3 {
+    font-family: 'Baloo 2', 'Trebuchet MS', sans-serif;
+    line-height: 1.2;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    color: var(--safran);
+}
+
+/* Menu en boutons arrondis */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 0;
+    margin-bottom: 30px;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 18px;
+    color: white;
+    text-decoration: none;
+    border: 2px solid var(--safran);
+    border-radius: 30px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--indigo);
+    background-color: var(--safran);
+    transform: translateY(-3px);
+}
+
+/* Sections avec une "couture" en pointillés */
+section {
+    --accent: var(--rose);
+    margin-bottom: 26px;
+    padding: 30px 34px;
+    background-color: #fff;
+    border-radius: 22px;
+    outline: 2px dashed var(--accent);
+    outline-offset: -10px;
+}
+
+section:nth-of-type(2) { --accent: var(--turquoise); }
+section:nth-of-type(3) { --accent: var(--violet); }
+section:nth-of-type(4) { --accent: var(--orange); }
+
+h2, h3 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+h2, #contacter h3 {
+    font-size: 1.8rem;
+}
+
+section a {
+    color: var(--accent);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* Photo façon polaroïd */
+img {
+    display: block;
+    max-width: 85%;
+    height: auto;
+    margin: 0 auto 20px;
+    border: 10px solid white;
+    border-bottom-width: 34px;
+    box-shadow: 0 8px 22px rgba(46, 26, 92, 0.35);
+    transform: rotate(-3deg);
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* Compétences et centres d'intérêt en étiquettes */
+section:nth-of-type(3) ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+section:nth-of-type(3) li {
+    padding: 6px 16px;
+    color: white;
+    background-color: var(--accent);
+    border-radius: 30px;
+}
+
+#contacter ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--safran);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    nav a, img { transition: none; }
+}
